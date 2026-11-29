@@ -566,12 +566,64 @@ function escapeHtml(text) {
         .replace(/'/g, "&#039;");
 }
 
-// Inicia listagem ao carregar
-Exibir();
+// === LOGIN (senha simples, validada pela API Java) ===
 
-// Reload automático a cada 10 segundos na view Web
-setInterval(async () => {
-    await Exibir();
+function EstaLogado() {
+    try {
+        return sessionStorage.getItem("logado") === "1";
+    } catch (e) {
+        return false;
+    }
+}
+
+function AtualizarTelaLogin() {
+    const modal = document.getElementById("modalLogin");
+    if (modal) modal.style.display = EstaLogado() ? "none" : "flex";
+}
+
+async function Login(event) {
+    event.preventDefault();
+    const campo = document.getElementById("senhaLogin");
+    const erro = document.getElementById("erroLogin");
+    erro.textContent = "";
+
+    try {
+        const resposta = await fetch(`${url}/api/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ senha: campo.value })
+        });
+
+        if (resposta.ok) {
+            sessionStorage.setItem("logado", "1");
+            campo.value = "";
+            AtualizarTelaLogin();
+            Exibir();
+        } else {
+            erro.textContent = "Senha incorreta.";
+            campo.value = "";
+            campo.focus();
+        }
+    } catch (err) {
+        erro.textContent = "Não foi possível conectar à API.";
+    }
+}
+
+function Logout() {
+    try {
+        sessionStorage.removeItem("logado");
+    } catch (e) { }
+    listaProjetos = [];
+    RenderizarTabela([]);
+    AtualizarTelaLogin();
+}
+
+// Reload automático a cada 10 segundos na view Web (somente logado)
+setInterval(() => {
+    if (EstaLogado()) Exibir();
 }, 10000);
 
-document.addEventListener("DOMContentLoaded", Exibir);
+document.addEventListener("DOMContentLoaded", () => {
+    AtualizarTelaLogin();
+    if (EstaLogado()) Exibir();
+});

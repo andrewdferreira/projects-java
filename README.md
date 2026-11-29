@@ -98,7 +98,25 @@ As requisições e respostas da API utilizam JSON para representar os dados dos 
 
 4. Execute a classe `Main.java`.
 
-A aplicação inicializa a API e abre a interface gráfica. O menu de gerenciamento também fica disponível no terminal.
+A aplicação inicializa a API e abre a tela de login. Após informar a senha, a interface gráfica de projetos é exibida.
+
+### Executando pelo terminal (Windows)
+
+Dê dois cliques em `start-windows.bat` ou execute-o no terminal:
+
+```powershell
+.\start-windows.bat
+```
+
+O script compila o projeto e inicia o sistema. Enquanto a janela do terminal estiver aberta, a API e a interface continuam rodando. Para encerrar, feche a janela ou pressione `Ctrl+C`.
+
+### Acesso (login)
+
+A senha padrão é `admin123`, definida em `src/util/Autenticacao.java`. Ela é usada tanto na interface desktop quanto na interface web.
+
+### Interface web
+
+Com a aplicação em execução, abra `web/index.html` no navegador e informe a senha.
 
 ## 📚 Objetivo acadêmico
 
@@ -119,14 +137,19 @@ Durante sua construção, são explorados conceitos como:
 
 O sistema faz parte do meu processo de aprendizado e poderá receber melhorias conforme o avanço dos estudos e a implementação de novas funcionalidades.
 
-## 👨‍💻 Autor
+## 👨‍💻 Autores
 
 **Andrew Ferreira**
 
 Estudante de Análise e Desenvolvimento de Sistemas e Técnico em Redes de Computadores.
 
 * GitHub: [@andrewdferreira](https://github.com/andrewdferreira)
-* Repositório: [projects-java](https://github.com/andrewdferreira/projects-java)
+
+**Kaique Cerri Fialho**
+
+Estudante de Análise e Desenvolvimento de Sistemas e Técnico em Redes de Computadores.
+
+* GitHub: [@kaiquecerri](https://github.com/kaiquecerri)
 
 ---
 

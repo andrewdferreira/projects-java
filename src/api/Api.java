@@ -2,6 +2,7 @@ package api;
 
 import service.ProjetoService;
 import model.Projeto;
+import util.Autenticacao;
 import util.LogConfig;
 import io.javalin.Javalin;
 import org.slf4j.Logger;
@@ -25,6 +26,11 @@ public class Api {
     }
 
     private static final Logger logger = LoggerFactory.getLogger(Api.class);
+
+    /** Corpo da requisição de login. */
+    public static class LoginRequest {
+        public String senha;
+    }
 
     public static void main() {
         LogConfig.application("INFO", "Iniciando servidor de API REST na porta 7070...");
@@ -81,6 +87,24 @@ public class Api {
             config.routes.get("/", ctx -> {
                 LogConfig.access("Verificação de status via rota raiz '/' por " + ctx.ip());
                 ctx.result("API Sistema de Projetos");
+            });
+
+            // POST: Login por senha simples (usado pela interface web)
+            config.routes.post("/api/login", ctx -> {
+                String senha = null;
+                try {
+                    senha = ctx.bodyAsClass(LoginRequest.class).senha;
+                } catch (Exception e) {
+                    // corpo inválido: tratado como senha incorreta
+                }
+
+                if (Autenticacao.validar(senha)) {
+                    LogConfig.access("Login web realizado com sucesso por " + ctx.ip());
+                    ctx.status(200).json(java.util.Map.of("ok", true));
+                } else {
+                    LogConfig.access("Tentativa de login web com senha incorreta por " + ctx.ip());
+                    ctx.status(401).json(new ErroResponse("Senha incorreta"));
+                }
             });
 
             // GET: Listar todos os projetos

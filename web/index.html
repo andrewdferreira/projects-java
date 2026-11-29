@@ -8,10 +8,26 @@
     <script src="js/script.js"></script>
 </head>
 <body>
+    <div class="modal-overlay" id="modalLogin" style="display: flex;">
+        <div class="modal-content-custom" style="max-width: 380px; padding: 28px;">
+            <p class="eyebrow">ACESSO RESTRITO</p>
+            <h2>Sistema de Projetos</h2>
+            <form id="formLogin" onsubmit="Login(event)">
+                <label class="field" style="margin: 16px 0;">
+                    <span>Senha</span>
+                    <input type="password" id="senhaLogin" placeholder="Digite a senha" required autofocus>
+                </label>
+                <p id="erroLogin" style="color: var(--red); min-height: 20px; margin: 0 0 8px;"></p>
+                <button class="button button-primary" type="submit" style="width: 100%;">Entrar</button>
+            </form>
+        </div>
+    </div>
+
     <header class="page-header">
         <div class="header-content">
             <p class="eyebrow">GESTÃO DE PORTFÓLIO</p>
             <h1>Sistema de Projetos</h1>
+            <button type="button" class="button button-quiet" onclick="Logout()">Sair</button>
         </div>
     </header>
     <main>

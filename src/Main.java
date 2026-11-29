@@ -2,6 +2,7 @@ import javax.swing.SwingUtilities;
 
 import api.Api;
 import util.LogConfig;
+import view.TelaLogin;
 import view.TelaProjetos;
 
 public class Main {
@@ -16,6 +17,12 @@ public class Main {
         // Inicializa a Interface Gráfica Swing
         SwingUtilities.invokeLater(() -> {
             try {
+                // Etapa de login: sem a senha correta o sistema não abre
+                if (!new TelaLogin().exibir()) {
+                    LogConfig.application("INFO", "Login cancelado. Encerrando aplicação.");
+                    System.exit(0);
+                }
+
                 TelaProjetos tela = new TelaProjetos();
                 tela.setVisible(true);
                 LogConfig.access("Interface Gráfica Swing carregada e exibida com sucesso.");
