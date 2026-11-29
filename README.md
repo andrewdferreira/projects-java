@@ -119,14 +119,19 @@ Durante sua construção, são explorados conceitos como:
 
 O sistema faz parte do meu processo de aprendizado e poderá receber melhorias conforme o avanço dos estudos e a implementação de novas funcionalidades.
 
-## 👨‍💻 Autor
+## 👨‍💻 Autores
 
 **Andrew Ferreira**
 
 Estudante de Análise e Desenvolvimento de Sistemas e Técnico em Redes de Computadores.
 
 * GitHub: [@andrewdferreira](https://github.com/andrewdferreira)
-* Repositório: [projects-java](https://github.com/andrewdferreira/projects-java)
+
+**Kaique Cerri Fialho**
+
+Estudante de Análise e Desenvolvimento de Sistemas e Técnico em Redes de Computadores.
+
+* GitHub: [@kaiquecerri](https://github.com/kaiquecerri)
 
 ---
 
